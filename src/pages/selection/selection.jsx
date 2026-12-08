@@ -69,7 +69,7 @@ export const Selection = () => {
                 </div>
                 <form className='select-car'>
                     <div className="select-options">
-                        <a target='_blank' className='address' href='https://yandex.ru/profile/56238521965?no-distribution=1&source=wizbiz_new_map_single'>Наш шиномонтаж находится по адресу: ул. Киржачская, д. 1Б.</a>
+                        <a target='_blank' rel="noreferrer" className='address' href='https://yandex.ru/profile/56238521965?no-distribution=1&source=wizbiz_new_map_single'>Наш шиномонтаж находится по адресу: ул. Киржачская, д. 1Б.</a>
                         <div className="first-select-option">
                             <div className="auto-type">
                                 <p>Тип автомобиля</p>
