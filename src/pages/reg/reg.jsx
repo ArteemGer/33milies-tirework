@@ -1,8 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import './reg.css';
 import { supabase } from '../../supabaseClient';
 import { useNavigate } from 'react-router-dom';
-import InputMask from 'react-input-mask';
 import { toast } from 'react-toastify';
 
 export const Reg = () => {
@@ -22,16 +21,16 @@ export const Reg = () => {
         toast.error('Поле почты написано не правильно')
       } else{
         if (password === confirmPassword) {
-          const { data, error } = await supabase
-          .from ('profile')
-          .insert({
-            is_admin: false,
-            full_name: name,
-            email: email,
-            phone_number: phoneNumber,
-            password:password
-          });
-        const { dataAuth, errorAuth } = await supabase.auth.signUp({
+          await supabase
+            .from ('profile')
+            .insert({
+              is_admin: false,
+              full_name: name,
+              email: email,
+              phone_number: phoneNumber,
+              password:password
+            });
+         await supabase.auth.signUp({
             email: email,
             password: password,
         })
