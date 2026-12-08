@@ -1,7 +1,7 @@
 import { supabase } from "../../supabaseClient";
 import React, { useState, useEffect } from "react";
 import './profile.css'
-import { useLocation, useNavigate, NavLink } from 'react-router-dom';
+import { useNavigate, NavLink } from 'react-router-dom';
 
 
 export const Profile = () => {
@@ -21,7 +21,7 @@ export const Profile = () => {
           if(isLoading && data.user && data.user.email){
             setIsLoading(false)
             setUser(data.user)
-            const { data: data2, error } = await supabase
+            const { data: data2 } = await supabase
                 .from('profile')
                 .select()
                 .eq('email', data.user.email);
@@ -33,7 +33,7 @@ export const Profile = () => {
     })
 
     const signOut = async() => {
-        const { error } = await supabase.auth.signOut()
+        await supabase.auth.signOut()
         return window.location.href = `${window.location.origin}/`; 
     }
 
@@ -61,7 +61,7 @@ export const Profile = () => {
         <div className="profile-data">
             <div className="profile-head">
                 <button className='back' onClick={() => navigate(-1)}></button>
-                <h3 className="user-type">Личный кабинет{userData && userData.is_admin == true ? " менеджера" : null}</h3>
+                <h3 className="user-type">Личный кабинет{userData && userData.is_admin === true ? " менеджера" : null}</h3>
             </div>
             <div className="grid-container">
                 <div className="grid-titles-container">
@@ -129,6 +129,7 @@ export const Profile = () => {
                                         </React.Fragment>
                                     )
                             }
+                            return null
                             })}
                         </React.Fragment>
                     )}
